@@ -8,15 +8,15 @@
 
 The **Piloterr Worten Scraper API** lets you extract public data from Worten as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Worten Product API** — Read one Worten Portugal product from its URL.
-- **Worten Search API** — Search Worten Portugal by keyword or search URL.
+- **Worten Product API** — Worten Portugal product API: one product from its URL, with price, struck price, printed discount, brand, stock status, GTIN, specs and variants.
+- **Worten Search API** — Search Worten Portugal products by keyword or search URL.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Worten Product API](#worten-product-api) | `/v2/worten/product` | 200 | Read one Worten Portugal product from its URL. Returns the brand, the stock, the GTIN, and the printed discount. |
-| [Worten Search API](#worten-search-api) | `/v2/worten/search` | 200 | Search Worten Portugal by keyword or search URL. Returns the current price, the struck price, and the printed discount. |
+| [Worten Product API](#worten-product-api) | `/v2/worten/product` | 200 | Worten Portugal product API |
+| [Worten Search API](#worten-search-api) | `/v2/worten/search` | 200 | Search Worten Portugal products by keyword or search URL. Returns the current price, the struck price, the discount shown on the card and pagination. |
 
 ## Table of contents
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Worten Product API
 
-Read one Worten Portugal product from its URL. Returns the brand, the stock, the GTIN, and the printed discount.
+Worten Portugal product API: one product from its URL, with price, struck price, printed discount, brand, stock status, GTIN, specs and variants.
 
 `GET | POST https://api.piloterr.com/v2/worten/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -177,7 +177,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Worten Search API
 
-Search Worten Portugal by keyword or search URL. Returns the current price, the struck price, and the printed discount.
+Search Worten Portugal products by keyword or search URL. Returns the current price, the struck price, the discount shown on the card and pagination.
 
 `GET | POST https://api.piloterr.com/v2/worten/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -354,6 +354,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
 - **One API key, hundreds of sources** — Worten plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
+- **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
 ## FAQ
 
